@@ -1,6 +1,46 @@
 # Learning Log
 
-## Dec 10, 2026
+## Dec 11, 2026 (Friday)
+
+**What I did**
+- Fixed my GitHub repo structure (moved folders to the root and renamed the Bandit folder to `bandit`).
+- Redid yesterday's subnetting problems and practiced two new ones.
+- Wrote `ports.sh`, a script that loops through common ports and prints the service for each.
+- Finished the TryHackMe **Windows Basics** room (writeup in `tryhackme/windows-basics.md`).
+
+**What I learned**
+- `#!/bin/bash` on the first line tells the system to run the file with bash.
+- A `for` loop goes through each value in a list, one at a time. `do` starts the loop body and `done` ends it.
+- `case $port in ... esac` compares the value against a list of patterns, like a chain of if / else if. Each branch ends with `;;`, and `esac` closes the whole case.
+- `*)` is the default pattern, like `else`. It matches anything, so it must be the **last** one. Bash checks the patterns from top to bottom, and if `*)` were first it would match every port.
+- `chmod +x ports.sh` gives permission to run the script with `./ports.sh`.
+- Windows tools: Task Manager (processes, performance, users, details, services) and Windows Security (virus and threat protection, firewall, app and browser control, device security).
+
+**What is still unclear / to improve**
+- My unknown ports only print `unknown`, so I can't tell which port it was. Better: `echo "$port = unknown"`.
+- I want to make `ports.sh` take ports as arguments instead of a fixed list.
+- Subnetting: keep checking the `-1` in the broadcast address every time.
+
+**Next**
+- Mon: Bandit 17-18 + notes in `bandit/`.
+- Tue: Professor Messer 1.1 and 1.2.
+- Script: check if a file exists (`if [ -f "$1" ]`).
+
+---
+
+## Weekly review (Dec 7-11)
+
+| Done this week | Still to do |
+|---|---|
+| GitHub repo live (README, notes, scripts, THM writeups) | Bandit 17-20 |
+| 3 bash scripts: `vote.sh`, `hi.sh`, `ports.sh` | File-exists script |
+| TryHackMe: Bash Scripting, Windows Basics | More Pre Security rooms |
+| Notes: TCP vs UDP, subnetting | Professor Messer videos |
+| Subnetting practice (octets 2, 3, 4) | Make `-1` a habit |
+
+---
+
+## Dec 10, 2026 (Thursday)
 
 **What I did**
 - Set up this GitHub repo.
