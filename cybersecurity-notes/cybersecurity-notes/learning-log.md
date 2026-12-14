@@ -1,33 +1,5 @@
 # Learning Log
 
-## Dec 11, 2026 (Friday)
-
-**What I did**
-- Fixed my GitHub repo structure (moved folders to the root and renamed the Bandit folder to `bandit`).
-- Redid yesterday's subnetting problems and practiced two new ones.
-- Wrote `ports.sh`, a script that loops through common ports and prints the service for each.
-- Finished the TryHackMe **Windows Basics** room (writeup in `tryhackme/windows-basics.md`).
-
-**What I learned**
-- `#!/bin/bash` on the first line tells the system to run the file with bash.
-- A `for` loop goes through each value in a list, one at a time. `do` starts the loop body and `done` ends it.
-- `case $port in ... esac` compares the value against a list of patterns, like a chain of if / else if. Each branch ends with `;;`, and `esac` closes the whole case.
-- `*)` is the default pattern, like `else`. It matches anything, so it must be the **last** one. Bash checks the patterns from top to bottom, and if `*)` were first it would match every port.
-- `chmod +x ports.sh` gives permission to run the script with `./ports.sh`.
-- Windows tools: Task Manager (processes, performance, users, details, services) and Windows Security (virus and threat protection, firewall, app and browser control, device security).
-
-**What is still unclear / to improve**
-- My unknown ports only print `unknown`, so I can't tell which port it was. Better: `echo "$port = unknown"`.
-- I want to make `ports.sh` take ports as arguments instead of a fixed list.
-- Subnetting: keep checking the `-1` in the broadcast address every time.
-
-**Next**
-- Mon: Bandit 17-18 + notes in `bandit/`.
-- Tue: Professor Messer 1.1 and 1.2.
-- Script: check if a file exists (`if [ -f "$1" ]`).
-
----
-
 ## Weekly review (Dec 7-11)
 
 | Done this week | Still to do |
@@ -65,3 +37,50 @@
 - Script that checks if a file exists.
 - TryHackMe Pre Security room + writeup.
 - Professor Messer 1.1 and 1.2.
+
+---
+## Dec 11, 2026 (Friday)
+
+**What I did**
+- Fixed my GitHub repo structure (moved folders to the root and renamed the Bandit folder to `bandit`).
+- Redid yesterday's subnetting problems and practiced two new ones.
+- Wrote `ports.sh`, a script that loops through common ports and prints the service for each.
+- Finished the TryHackMe **Windows Basics** room (writeup in `tryhackme/windows-basics.md`).
+
+**What I learned**
+- `#!/bin/bash` on the first line tells the system to run the file with bash.
+- A `for` loop goes through each value in a list, one at a time. `do` starts the loop body and `done` ends it.
+- `case $port in ... esac` compares the value against a list of patterns, like a chain of if / else if. Each branch ends with `;;`, and `esac` closes the whole case.
+- `*)` is the default pattern, like `else`. It matches anything, so it must be the **last** one. Bash checks the patterns from top to bottom, and if `*)` were first it would match every port.
+- `chmod +x ports.sh` gives permission to run the script with `./ports.sh`.
+- Windows tools: Task Manager (processes, performance, users, details, services) and Windows Security (virus and threat protection, firewall, app and browser control, device security).
+
+**What is still unclear / to improve**
+- My unknown ports only print `unknown`, so I can't tell which port it was. Better: `echo "$port = unknown"`.
+- I want to make `ports.sh` take ports as arguments instead of a fixed list.
+- Subnetting: keep checking the `-1` in the broadcast address every time.
+
+**Next**
+- Mon: Bandit 17-18 + notes in `bandit/`.
+- Tue: Professor Messer 1.1 and 1.2.
+- Script: check if a file exists (`if [ -f "$1" ]`).
+
+---
+
+## Dec 14, 2026 (Monday)
+
+**What I did**
+- Finished Bandit Level 17 → 18 and Level 18 → 19.
+- Wrote notes for both levels (in the `bandit` folder).
+- Reviewed my `ports.sh` script: `for`, `case`, `*)`, `;;`, `done`, `esac`.
+
+**What I learned**
+- `diff file1 file2` compares two files line by line. The order matters: `<` is the first file, `>` is the second.
+- `ssh user@host "command"` runs a command on the remote machine instead of opening a login shell. I found this in `man ssh` after the `.bashrc` logged me out.
+- `*)` in a `case` must be last, because it matches anything. `;;` ends one branch, and `esac` ends the whole `case`.
+
+**What is still unclear / to improve**
+- Nothing big today. I still need to re-write my Level 16 → 17 notes in my own words.
+
+**Next**
+- Tue: Professor Messer 1.1 and 1.2.
