@@ -84,3 +84,28 @@
 
 **Next**
 - Tue: Professor Messer 1.1 and 1.2.
+
+  ---
+  ## Dec 15, 2026 (Tuesday)
+
+**What I did**
+- Recalled Messer 1.1 and 1.2 (security controls, non-repudiation, zero trust).
+- Watched Messer 1.4: Public Key Infrastructure and Certificates.
+- Wrote notes on both videos and practiced ARP spoofing and ransomware (CIA mapping).
+
+**What I learned**
+- Symmetric uses one secret key. Asymmetric uses a key pair: the public key is shared, the private key stays secret.
+- A CA is a trusted third party that signs certificates. The browser trusts a site because the certificate chains up to a Root CA already in its trust list.
+- Certificate contents: serial number, version, signature algorithm, issuer, subject, validity dates, public key, extensions (format X.509).
+- A self-signed certificate still encrypts traffic, but the identity cannot be verified, so browsers warn.
+- Revocation is checked with CRL or OCSP, and OCSP stapling lets the server attach the answer.
+- Non-repudiation: I cannot deny sending a message because it was signed with my private key.
+- ARP spoofing sends fake ARP replies so the traffic passes through the attacker (MITM). It is different from MAC flooding.
+
+**What is still unclear / to improve**
+- Chain of trust (I mixed it up with key escrow). Now clear.
+- Ransomware mainly hits Availability, not only Integrity.
+
+**Next**
+- Wed: rest.
+- Thu: TLS handshake (4-5 steps from memory), 3 subnetting problems, file-exists script.
