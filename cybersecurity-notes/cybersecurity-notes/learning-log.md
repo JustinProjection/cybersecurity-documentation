@@ -109,3 +109,31 @@
 **Next**
 - Wed: rest.
 - Thu: TLS handshake (4-5 steps from memory), 3 subnetting problems, file-exists script.
+
+  ---
+
+  # Learning Log
+
+## Dec 16, 2026 (Wednesday)
+
+**What I did**
+- Finished four TryHackMe Pre Security rooms: **Computer Types**, **Client-Server Basics**, **Virtualisation Basics**, and **Cloud Computing Fundamentals**.
+- Hands-on: investigated an email outage in a virtualised environment, checked hardware usage, and created three cloud virtual machines while watching the billing.
+- Wrote my writeups for all of them in the `tryhackme` folder.
+
+**What I learned**
+- Not every computer has a keyboard or a screen. Many are embedded in smart devices.
+- Client-server: a client sends a request, a server sends a response. DNS, ports, and protocols make that possible.
+- Virtualisation lets one physical computer act like many. A hypervisor manages the virtual machines. Type 1 runs on the hardware (servers), Type 2 runs inside an OS (learning and testing, like my Kali VM).
+- A container is a small isolated box for one app. A container image is the template used to create it.
+- Cloud deployment models: public, private, hybrid. Service models: IaaS (I manage more), PaaS, SaaS (provider manages everything).
+- In the cloud, bigger instances cost more, and stopping machines I don't need lowers the cost.
+
+**What is still unclear / to improve**
+- Difference between virtual machines and containers in more depth.
+- How shared responsibility works for security in each cloud service model.
+
+**Next**
+- Thu: TLS handshake, subnetting (include `/9` and `/27`), file-exists script.
+
+---
