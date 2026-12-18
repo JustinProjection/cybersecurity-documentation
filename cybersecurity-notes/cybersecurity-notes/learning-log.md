@@ -137,3 +137,29 @@
 - Thu: TLS handshake, subnetting (include `/9` and `/27`), file-exists script.
 
 ---
+## Dec 17, 2026 (Thursday)
+
+**What I did**
+- Started **TryHackMe Premium** at 8 AM and finished three rooms: **Linux CLI Basics**, **Windows CLI Basics**, and **Operating System Security** (my first hands-on hacking lab). Writeups with screenshots are in `tryhackme/`.
+- Practiced subnetting: `/9` (octet 2), `/27` (octet 4), and `/18` (octet 3).
+- Wrote the TLS handshake from memory, then checked and corrected it (notes in `notes/tls-handshake.md`).
+
+**What I learned**
+- Linux: `ls -al` shows hidden files, `find ~ -name <file>` searches inside hidden folders too, `uname -a` and `df -h` give system and disk info. A dot at the start of a name means hidden.
+- Windows: `dir /a` shows hidden items, `dir /s <file>` searches subfolders, `type` prints a file (like `cat`).
+- Linux privilege escalation without any exploit: a reused password led to other accounts, `su -` switches users, and `history` showed a password that a user typed by mistake. That gave me root. Bad password habits are enough.
+- TLS handshake: ClientHello, ServerHello, the server sends its certificate, the client validates it, the client sends an encrypted premaster secret, both compute the session key, then the data is encrypted with symmetric encryption.
+- The server shows a digital **certificate** (not a digital signature). It holds the server's public key and is signed by a CA.
+- Asymmetric is heavy on computation, so it is used for small jobs (key exchange, signatures). Symmetric is used for bulk data because it is faster.
+- An expired or self-signed certificate makes the browser warn, because the server's identity cannot be verified. Clicking "Proceed anyway" is risky because of MITM.
+- Subnetting: the `-1` in the broadcast address is now a habit. The `+1` and `-1` for the usable range apply to the **last octet only**, even when the split is in octet 2 or 3.
+
+**What is still unclear / to improve**
+- How attackers guess passwords faster than by hand (wordlists, brute force), and where failed `su` attempts are logged.
+- I made the +1/-1 mistake again on `172.19.145.60 /18` (I changed the third octet). Keep it to the last octet.
+- How Diffie-Hellman works in TLS 1.3.
+
+**Next**
+- Fri: TryHackMe room + writeup, weekly review.
+- File-exists script (`if [ -f "$1" ]`).
+- Drill: `172.28.200.35 /20`.
