@@ -2,10 +2,12 @@
 
 Small scripts I wrote while learning bash, tested on a Kali Linux VM.
 
+
 | Script | What it does | Concepts |
 |---|---|---|
 | `vote.sh` | Asks for name, barangay, and age, then says if the person is eligible to vote (18+) | `read`, variables, `if / else`, comparison |
 | `hi.sh` | Prints an array, removes one item, then sets a new value | arrays, `unset`, indexes |
+| `fileexists.sh` | Checks if a file or folder given as an argument exists, and shows usage if there is no argument ([details](fileexists.md)) | `$1`, `-z`, `-f`, `-d`, `exit 1`, `if / elif / else` |
 | `ports.sh` | Loops through common ports and prints the service for each (unknown ports are labeled) | `for` loop, `case`, default pattern `*)` |
 
 ## How to run
