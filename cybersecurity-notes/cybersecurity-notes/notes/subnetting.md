@@ -11,7 +11,7 @@
 5. **List the multiples** of the block size and find where the IP's octet falls. If it is exactly a multiple, that is the network.
 6. **Network address** = that multiple (octets after it are 0).
 7. **Broadcast address** = network + block size **- 1** in the split octet (octets after it are 255).
-8. **Usable range** = network + 1 to broadcast - 1.
+8. **Usable range** = network + 1 to broadcast - 1, applied to the **last octet only**. (Example: network `172.28.192.0` has first usable `172.28.192.1`, not `172.28.193.1`.)
 
 ## Worked problems (Dec 10, 2026)
 
@@ -39,8 +39,39 @@
 - Usable: **192.168.7.129 - 192.168.7.134** (6 hosts)
 - Private (192.168.0.0/16)
 
+## More practice (Dec 11 to Dec 18, 2026)
+
+### 4. `10.200.50.9 /9` (Octet 2)
+- 9 - 8 = 1 network bit, 7 host bits, block size = 128
+- Multiples: 0, 128. 200 falls in 128-256, so network = 128
+- Network: **10.128.0.0**
+- Broadcast: 128 + 128 - 1 = 255, so **10.255.255.255**
+- Usable: **10.128.0.1 - 10.255.255.254**
+- Private (10.0.0.0/8)
+
+### 5. `172.19.145.60 /18` (Octet 3)
+- 18 - 16 = 2 network bits, 6 host bits, block size = 64
+- Multiples: 0, 64, 128, 192. 145 falls in 128-192, so network = 128
+- Network: **172.19.128.0**
+- Broadcast: 128 + 64 - 1 = 191, so **172.19.191.255**
+- Usable: **172.19.128.1 - 172.19.191.254**
+- Private (172.16.0.0/12)
+- My mistake: I changed the third octet when adding +1 and -1. The +1 and -1 go on the **last octet only**.
+
+### 6. `172.28.200.35 /20` (Octet 3)
+- 20 - 16 = 4 network bits, 8 - 4 = 4 host bits, block size = 16
+- Multiples: 0, 16, 32, ..., 176, 192, 208. 200 falls in 192-208, so network = 192
+- Network: **172.28.192.0**
+- Broadcast: 192 + 16 - 1 = 207, so **172.28.207.255**
+- Usable: **172.28.192.1 - 172.28.207.254**
+- Private (172.16.0.0/12)
+
+I also solved a `/27` problem on Dec 17 (octet 4, block size 32).
+
 ## Mistake I keep making
 I forget the **-1** when finding the broadcast address. I stop at 128 + 8 = 136, but 136 is the *next* subnet's network address.
+
+**Second mistake:** I add the +1 or -1 for the usable range to the wrong octet. It belongs on the **last octet only**, even when the split octet is the second or third one.
 
 **Quick check:** the broadcast should NOT be a multiple of the block size. In binary, the broadcast has all host bits set to 1 (for /29: 135 = `10000111`).
 
