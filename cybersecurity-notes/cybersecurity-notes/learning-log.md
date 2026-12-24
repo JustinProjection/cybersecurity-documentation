@@ -163,3 +163,91 @@
 - Fri: TryHackMe room + writeup, weekly review.
 - File-exists script (`if [ -f "$1" ]`).
 - Drill: `172.28.200.35 /20`.
+## Dec 23, 2026 (Wednesday)
+
+**What I did**
+- Finished 3 TryHackMe networking rooms: **What is Networking?**, **Intro to LAN**, and **OSI Model**. Writeups are in `tryhackme/`.
+- Moved Professor Messer to a side quest. My core schedule is now TryHackMe, Bandit, and scripting.
+
+**What I learned**
+- The ISP gives the **public** IP. The router gives the **private** IPs (DHCP) and uses NAT so all my devices share one public IP.
+- Tim Berners-Lee invented the **Web (WWW)**, not the Internet.
+- An IP address is logical and can change. A MAC address is physical (12 hex characters, the first half is the vendor).
+- Topologies: star (most common), bus, ring. A switch sends data only to the right device, a router connects different networks.
+- ARP maps IP to MAC with a request and a reply. DHCP gives an IP in 4 steps (DORA).
+- The OSI model has 7 layers, and each layer adds a header (encapsulation).
+
+**What is still unclear / to improve**
+- How a switch learns which device is on which port.
+- How NAT tracks which device asked for which reply.
+- OSI vs the TCP/IP model.
+
+**Next**
+- Thursday: bash script + 3 subnetting problems + ports. Dec 24 and 25: rest.
+
+---
+
+## Dec 22, 2026 (Tuesday)
+
+**What I did**
+- Finished 5 TryHackMe rooms: **Data Representation**, **Data Encoding**, **Python Simple Demo**, **JavaScript Simple Demo**, and **Database and SQL Basics**. Writeups are in `tryhackme/`.
+
+**What I learned**
+- Computers store everything as bits. Hex is a shorter way to write them. 3 colors with on/off states give 2 x 2 x 2 = 8 colors.
+- ASCII maps numbers 0 to 127 to characters (`A` = 65, `a` = 97). Codes 0 to 31 and 127 are control characters.
+- Latin-1 and Latin-2 reuse the same slots (128 to 255) for different letters, so opening a file with the wrong encoding scrambles the text. UTF-8 fixes this with one universal rulebook.
+- Python and JavaScript both use loops and `if / else` to run the Guess the Number game. `random.randint(1, 20)` in Python and `Math.floor(Math.random() * 20) + 1` in JavaScript give a number from 1 to 20.
+- `let` is a variable that can change, `const` is fixed. `await` waits for the user's input.
+- I tested the JavaScript game and found that typing letters gives `NaN` and a wrong "You got it" message, because there is no input check. The Python version checks with `isdigit()`.
+- A database is made of tables. Columns describe the type of data and each row is one complete record.
+
+**What is still unclear / to improve**
+- How UTF-8 stores characters in 1 to 4 bytes.
+- How `await` and Promises work inside.
+- The SQL commands (to add to the database notes).
+
+**Next**
+- Professor Messer 1.4 videos and notes.
+
+---
+
+## Dec 21, 2026 (Monday)
+
+**What I did**
+- Bandit Level 19 to 20: used the setuid binary `bandit20-do` to run a command as `bandit20`. Notes are in `bandit/levels/level19-to-20.md`.
+
+**What I learned**
+- setuid makes a program run with the file owner's permissions, only while it runs. The `s` in `-rwsr-x---` means setuid and execute together.
+- Real user stays the same (`bandit19`), but the effective user (EUID) is `bandit20`. That is why `whoami` showed `bandit20`.
+- The group permission (`r-x`) decides who can run it. Others have `---`.
+
+**What is still unclear / to improve**
+- How to see real and effective user (`id`?) and how to find all setuid files (`find / -perm -4000`?).
+
+---
+
+## Dec 18, 2026 (Friday)
+
+**What I did**
+- Wrote `fileexists.sh` on my Kali VM: it checks if a file exists, and shows a usage message when no filename is given. Then I made **version 2**: added `-d` so folders like `/tmp` are detected, and `exit 1` so the script reports failure. Tested 5 cases. Notes and screenshots are in `bash-scripts/fileexists.md`.
+- Solved the subnetting drill `172.28.200.35 /20`. Network `172.28.192.0`, broadcast `172.28.207.255`, usable `172.28.192.1` to `172.28.207.254`.
+- Completed the Operating System Security writeup: how I guessed passwords with the NCSC common passwords list, and how I found the root password in Johnny's `history`.
+
+**What I learned**
+- `$1` is the first argument, `-z` checks for empty input, `-f` checks for a regular file, and `-d` checks for a folder. `elif` lets me test several conditions in order.
+- `exit 1` means the script failed, and `exit 0` means success.
+- Checking for empty input first makes a script safe to run.
+- `-f` is for files and `-d` is for folders. `exit 1` tells other programs the script failed. Bash is case-sensitive, so `Fi` instead of `fi` is a syntax error.
+- On `/20`, the block size is 16 in the third octet, and the `+1` / `-1` for the usable range goes only on the last octet.
+- A password typed at the normal prompt is saved in `history`, while a password typed at a `su` prompt is not.
+
+**What is still unclear / to improve**
+- Next for the script: check many names with `$@`, and try `-r` and `-w`.
+- I typed `Fi` with a capital letter in my notes. It must be lowercase `fi`, or bash gives a syntax error.
+- I first wrote the wrong third octet in the usable range again, and caught it as a typo. Check the last octet only.
+
+**Next**
+- Weekly review, then Bandit 19 to 20 next week.
+- Extra drill: `10.99.77.200 /19`.
+
+---
