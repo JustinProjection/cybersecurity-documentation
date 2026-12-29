@@ -163,68 +163,8 @@
 - Fri: TryHackMe room + writeup, weekly review.
 - File-exists script (`if [ -f "$1" ]`).
 - Drill: `172.28.200.35 /20`.
-## Dec 23, 2026 (Wednesday)
 
-**What I did**
-- Finished 3 TryHackMe networking rooms: **What is Networking?**, **Intro to LAN**, and **OSI Model**. Writeups are in `tryhackme/`.
-- Moved Professor Messer to a side quest. My core schedule is now TryHackMe, Bandit, and scripting.
 
-**What I learned**
-- The ISP gives the **public** IP. The router gives the **private** IPs (DHCP) and uses NAT so all my devices share one public IP.
-- Tim Berners-Lee invented the **Web (WWW)**, not the Internet.
-- An IP address is logical and can change. A MAC address is physical (12 hex characters, the first half is the vendor).
-- Topologies: star (most common), bus, ring. A switch sends data only to the right device, a router connects different networks.
-- ARP maps IP to MAC with a request and a reply. DHCP gives an IP in 4 steps (DORA).
-- The OSI model has 7 layers, and each layer adds a header (encapsulation).
-
-**What is still unclear / to improve**
-- How a switch learns which device is on which port.
-- How NAT tracks which device asked for which reply.
-- OSI vs the TCP/IP model.
-
-**Next**
-- Thursday: bash script + 3 subnetting problems + ports. Dec 24 and 25: rest.
-
----
-
-## Dec 22, 2026 (Tuesday)
-
-**What I did**
-- Finished 5 TryHackMe rooms: **Data Representation**, **Data Encoding**, **Python Simple Demo**, **JavaScript Simple Demo**, and **Database and SQL Basics**. Writeups are in `tryhackme/`.
-
-**What I learned**
-- Computers store everything as bits. Hex is a shorter way to write them. 3 colors with on/off states give 2 x 2 x 2 = 8 colors.
-- ASCII maps numbers 0 to 127 to characters (`A` = 65, `a` = 97). Codes 0 to 31 and 127 are control characters.
-- Latin-1 and Latin-2 reuse the same slots (128 to 255) for different letters, so opening a file with the wrong encoding scrambles the text. UTF-8 fixes this with one universal rulebook.
-- Python and JavaScript both use loops and `if / else` to run the Guess the Number game. `random.randint(1, 20)` in Python and `Math.floor(Math.random() * 20) + 1` in JavaScript give a number from 1 to 20.
-- `let` is a variable that can change, `const` is fixed. `await` waits for the user's input.
-- I tested the JavaScript game and found that typing letters gives `NaN` and a wrong "You got it" message, because there is no input check. The Python version checks with `isdigit()`.
-- A database is made of tables. Columns describe the type of data and each row is one complete record.
-
-**What is still unclear / to improve**
-- How UTF-8 stores characters in 1 to 4 bytes.
-- How `await` and Promises work inside.
-- The SQL commands (to add to the database notes).
-
-**Next**
-- Professor Messer 1.4 videos and notes.
-
----
-
-## Dec 21, 2026 (Monday)
-
-**What I did**
-- Bandit Level 19 to 20: used the setuid binary `bandit20-do` to run a command as `bandit20`. Notes are in `bandit/levels/level19-to-20.md`.
-
-**What I learned**
-- setuid makes a program run with the file owner's permissions, only while it runs. The `s` in `-rwsr-x---` means setuid and execute together.
-- Real user stays the same (`bandit19`), but the effective user (EUID) is `bandit20`. That is why `whoami` showed `bandit20`.
-- The group permission (`r-x`) decides who can run it. Others have `---`.
-
-**What is still unclear / to improve**
-- How to see real and effective user (`id`?) and how to find all setuid files (`find / -perm -4000`?).
-
----
 
 ## Dec 18, 2026 (Friday)
 
@@ -249,5 +189,91 @@
 **Next**
 - Weekly review, then Bandit 19 to 20 next week.
 - Extra drill: `10.99.77.200 /19`.
+
+---
+
+## Dec 21, 2026 (Monday)
+
+**What I did**
+- Bandit Level 19 to 20: used the setuid binary `bandit20-do` to run a command as `bandit20`. Notes are in `bandit/levels/level19-to-20.md`.
+
+**What I learned**
+- setuid makes a program run with the file owner's permissions, only while it runs. The `s` in `-rwsr-x---` means setuid and execute together.
+- Real user stays the same (`bandit19`), but the effective user (EUID) is `bandit20`. That is why `whoami` showed `bandit20`.
+- The group permission (`r-x`) decides who can run it. Others have `---`.
+
+**What is still unclear / to improve**
+- How to see real and effective user (`id`?) and how to find all setuid files (`find / -perm -4000`?).
+
+---
+## Dec 22, 2026 (Tuesday)
+
+**What I did**
+- Finished 5 TryHackMe rooms: **Data Representation**, **Data Encoding**, **Python Simple Demo**, **JavaScript Simple Demo**, and **Database and SQL Basics**. Writeups are in `tryhackme/`.
+
+**What I learned**
+- Computers store everything as bits. Hex is a shorter way to write them. 3 colors with on/off states give 2 x 2 x 2 = 8 colors.
+- ASCII maps numbers 0 to 127 to characters (`A` = 65, `a` = 97). Codes 0 to 31 and 127 are control characters.
+- Latin-1 and Latin-2 reuse the same slots (128 to 255) for different letters, so opening a file with the wrong encoding scrambles the text. UTF-8 fixes this with one universal rulebook.
+- Python and JavaScript both use loops and `if / else` to run the Guess the Number game. `random.randint(1, 20)` in Python and `Math.floor(Math.random() * 20) + 1` in JavaScript give a number from 1 to 20.
+- `let` is a variable that can change, `const` is fixed. `await` waits for the user's input.
+- I tested the JavaScript game and found that typing letters gives `NaN` and a wrong "You got it" message, because there is no input check. The Python version checks with `isdigit()`.
+- A database is made of tables. Columns describe the type of data and each row is one complete record.
+
+**What is still unclear / to improve**
+- How UTF-8 stores characters in 1 to 4 bytes.
+- How `await` and Promises work inside.
+- The SQL commands (to add to the database notes).
+
+**Next**
+- Professor Messer 1.4 videos and notes.
+
+---
+
+## Dec 23, 2026 (Wednesday)
+
+**What I did**
+- Finished 3 TryHackMe networking rooms: **What is Networking?**, **Intro to LAN**, and **OSI Model**. Writeups are in `tryhackme/`.
+- Moved Professor Messer to a side quest. My core schedule is now TryHackMe, Bandit, and scripting.
+
+**What I learned**
+- The ISP gives the **public** IP. The router gives the **private** IPs (DHCP) and uses NAT so all my devices share one public IP.
+- Tim Berners-Lee invented the **Web (WWW)**, not the Internet.
+- An IP address is logical and can change. A MAC address is physical (12 hex characters, the first half is the vendor).
+- Topologies: star (most common), bus, ring. A switch sends data only to the right device, a router connects different networks.
+- ARP maps IP to MAC with a request and a reply. DHCP gives an IP in 4 steps (DORA).
+- The OSI model has 7 layers, and each layer adds a header (encapsulation).
+
+**What is still unclear / to improve**
+- How a switch learns which device is on which port.
+- How NAT tracks which device asked for which reply.
+- OSI vs the TCP/IP model.
+
+**Next**
+- Thursday: bash script + 3 subnetting problems + ports. Dec 24 and 25: rest.
+
+---
+
+
+## Dec 29, 2026 (Tuesday)
+
+**What I did**
+- Finished the **DNS in Detail** room and started **HTTP in Detail** (54% when I stopped). Writeups are in `tryhackme/`.
+- Came back after the Christmas break (Dec 24 to 28).
+
+**What I learned**
+- DNS turns a domain name into an IP address. The hierarchy goes root, TLD, second-level domain, then subdomain. A name can be at most 253 characters, and each part at most 63.
+- Record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail servers + priority), TXT (text, used for security checks).
+- A DNS request goes: my cache, recursive resolver, root server, TLD server, authoritative server. Every answer is cached and has a TTL.
+- HTTP is the set of rules between a browser and a web server, and HTTPS is the encrypted version. A URL has scheme, user, host, port, path, query string, and fragment.
+- GET reads, POST sends or creates, PUT updates, DELETE removes. Status codes: 2xx success, 3xx redirect, 4xx client error, 5xx server error.
+- 401 means I must log in, and 403 means I am not allowed even if logged in.
+
+**What is still unclear / to improve**
+- NS, PTR, and SRV records, and how to use `nslookup` and `dig`.
+- Cookies and how a raw HTTP request and response look.
+
+**Next**
+- Finish HTTP in Detail (cookies), then Bandit 20 to 21, and the subnetting `/22` drill.
 
 ---
