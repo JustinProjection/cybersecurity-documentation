@@ -277,3 +277,27 @@
 - Finish HTTP in Detail (cookies), then Bandit 20 to 21, and the subnetting `/22` drill.
 
 ---
+## Dec 30, 2026 (Wednesday)
+
+**What I did**
+- Finished the **HTTP in Detail** room (100%). I checked the progress bar on TryHackMe to confirm. The writeup is `tryhackme/http-in-detail.md`.
+- Finished the **How Websites Work** room. The writeup is `tryhackme/how-websites-work.md`.
+- Added the cookies section to the HTTP in Detail notes.
+- Ran `nslookup` and `dig` on my phone (Termux) to see a real DNS answer: the resolver was 8.8.8.8, the answer was non-authoritative (from cache), and the A record had a TTL counting down in seconds.
+
+**What I learned**
+- `Non-authoritative answer` means the answer came from the resolver's cache and not from the authoritative server.
+- In `dig`, the number after the name in the answer section is the TTL left, in seconds. DNS uses UDP on port 53.
+- DNS TTL (seconds in the cache) and IP TTL (hops for a packet) are two different things.
+- A website has a front end (HTML for structure, CSS for style, JavaScript for interactivity) and a back end (the server). Around the web server there can be a load balancer, a CDN, a database, and a WAF.
+- 401 means I must log in first, and 403 means I am not allowed even if I am logged in.
+- A cookie is small data the browser keeps for a site. The server sets it with `Set-Cookie` and the browser sends it back with `Cookie`. A session ID in a cookie is how I stay logged in. A cookie is not a cache.
+
+**What is still unclear / to improve**
+- Cookie flags (`HttpOnly`, `Secure`, `SameSite`) and how to see cookies in the browser.
+- `dig +trace` to see root, TLD, and authoritative servers.
+
+**Next**
+- Bandit 20 to 21 and the subnetting `/22` drill.
+
+---
