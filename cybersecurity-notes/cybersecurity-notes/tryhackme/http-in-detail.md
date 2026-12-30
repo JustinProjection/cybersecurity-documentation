@@ -1,7 +1,7 @@
 # TryHackMe: HTTP in Detail
 
 **Platform:** TryHackMe (Premium) | **Path:** Pre Security | **Date:** 2026-12-29
-**Status:** In progress (room progress was 54% when I wrote this). I covered what HTTP is, URLs, methods, status codes, and headers. I still need to finish the cookies part and the rest of the room.
+**Status:** Complete (100% on Dec 30). My notes cover what HTTP is, URLs, methods, status codes, and headers. I have not written notes yet for the cookies task, so that part is still to add.
 
 ## Summary
 **HTTP** (HyperText Transfer Protocol) is the set of rules a browser and a web server use to talk to each other. It transfers webpage data like HTML, images, and videos. It was created by Tim Berners-Lee and his team between 1989 and 1991.
@@ -79,7 +79,7 @@ No header is strictly required, but a website is hard to view properly without t
 - **Content-Encoding:** the compression that was used
 
 ## Still unclear
-- How cookies work and how they keep me logged in (the next part of the room).
+- How cookies work and how they keep me logged in. I finished the task but did not write notes on it yet, so I need to add them.
 - The exact format of a raw request and response.
 - How to see these headers myself in the browser's developer tools or with `curl -v`.
 
