@@ -1,7 +1,7 @@
 # TryHackMe: HTTP in Detail
 
 **Platform:** TryHackMe (Premium) | **Path:** Pre Security | **Date:** 2026-12-29
-**Status:** Complete (100% on Dec 30). My notes cover what HTTP is, URLs, methods, status codes, and headers. I have not written notes yet for the cookies task, so that part is still to add.
+**Status:** Complete (100% on Dec 30).
 
 ## Summary
 **HTTP** (HyperText Transfer Protocol) is the set of rules a browser and a web server use to talk to each other. It transfers webpage data like HTML, images, and videos. It was created by Tim Berners-Lee and his team between 1989 and 1991.
@@ -78,8 +78,20 @@ No header is strictly required, but a website is hard to view properly without t
 - **Content-Type:** the kind of data (HTML, CSS, JavaScript, image, PDF), so the browser knows how to process it
 - **Content-Encoding:** the compression that was used
 
+## Cookies
+HTTP does not remember me between requests. Every request starts fresh. A **cookie** fixes this.
+
+- A cookie is a **small piece of data** that the website asks my browser to store. The browser sends it back on later requests, so the server can recognize me and remember things like my login, language, or shopping cart.
+- It is **not the same as a cache.** A cache stores copies of content (pages, images) so they load faster. A cookie stores information about me or my session.
+- The server gives the cookie with the **`Set-Cookie`** response header.
+- The browser returns it with the **`Cookie`** request header on every later request to that site.
+- (`Cache-Control` is a different header. It only says how long the browser can keep the content of a response.)
+- A cookie can have a **lifetime**. After it expires, the browser deletes it.
+
+**How I stay logged in:** after I log in, the server creates a **session** and gives me a cookie with a random **session ID**. My browser sends that ID with each request, and the server uses it to know it is still me. I do not send my password again each time.
+
 ## Still unclear
-- How cookies work and how they keep me logged in. I finished the task but did not write notes on it yet, so I need to add them.
+- The cookie settings that make a cookie safer (`HttpOnly`, `Secure`, `SameSite`) and how to see my own cookies in the browser's developer tools.
 - The exact format of a raw request and response.
 - How to see these headers myself in the browser's developer tools or with `curl -v`.
 
@@ -89,3 +101,4 @@ No header is strictly required, but a website is hard to view properly without t
 - **Query strings** (`?id=1`) are visible and logged. Attackers change them to test a site (for example change `id=1` to `id=2`), so sensitive data should not go there.
 - Status codes show up in logs, and they tell a story. Many `401` or `403` from one IP can mean someone is trying to log in or get into pages they should not. Many `404` can mean someone is scanning for hidden pages. `500` errors can reveal a bug that an attacker is poking at.
 - A **User-Agent** is sent by the client, so it can be faked.
+- If someone steals my **session cookie**, they can act as me without my password (**session hijacking**). That is why cookies should only travel over HTTPS, and why passwords should never be stored in a cookie.
